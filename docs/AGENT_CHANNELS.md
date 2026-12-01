@@ -1,4 +1,4 @@
-# Agent communication channels (unreleased)
+# Agent communication channels (Captain v1.72.0 / bosun v0.102.0)
 
 The node's **Agent access and downloads** card separates the desired communication
 policy, last authenticated channel, fallback reason and observation time. This is

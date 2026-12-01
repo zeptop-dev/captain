@@ -5,7 +5,7 @@ with, what the database is good for, and what is deliberately not there.
 
 For the v1.48 features, use v1.48.1 or later: the unchanged v1.48.0 tag has no
 official binaries or images because its release tests reached the previous
-time limit. The v1.48 application compatibility is unchanged; the current rollback floor is v1.63.0 to preserve ingress address sources, subscription bindings and strict subscription-node IP policies and the earlier server-plan/interface-binding protections.
+time limit. The v1.48 application compatibility is unchanged; the current rollback floor is v1.72.0 to preserve independent/shared reverse-WireGuard bindings and the prior registration, authorization, ingress and subscription protections.
 
 ## Naive subscriptions (Captain v1.71.0 / bosun v0.101.0)
 
@@ -1460,6 +1460,6 @@ Agent fields remain additive. Actual selected-core capabilities gate delivery;
 old agents retain legacy Xray protocols and cannot receive unsupported entries.
 See [reverse WireGuard](REVERSE_WIREGUARD.md) for the protocol and core boundaries.
 
-## Agent channels (unreleased)
+## Agent channels (Captain v1.72.0 / bosun v0.102.0)
 
-Migration127 adds per-node policies and token-bound observations. Channel version1 is negotiated on current authenticated requests; legacy agents/panels retain HTTP. Existing accounting, authorization, migration proofs and revision identities are unchanged. New agents support WebSocket/HTTP/Pull and independent execution feedback. See [Agent channels](AGENT_CHANNELS.md).
+Migration127 adds per-node policies and token-bound observations. Channel version1 is negotiated on current authenticated requests; legacy agents/panels retain HTTP. Existing accounting, authorization, migration proofs and revision identities are unchanged. Bosun v0.102.0 agents support WebSocket/HTTP/Pull and independent execution feedback. See [Agent channels](AGENT_CHANNELS.md).
