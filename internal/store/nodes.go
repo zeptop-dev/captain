@@ -387,9 +387,19 @@ func (s *Store) SetNodeWARP(ctx context.Context, id int64, account json.RawMessa
 
 // SetNodeDoctor stores the node's latest self-check report.
 func (s *Store) SetNodeDoctor(ctx context.Context, id int64, report any) error {
-	b, _ := json.Marshal(report)
-	_, err := s.db.ExecContext(ctx, `UPDATE nodes SET doctor_json = ? WHERE id = ?`, string(b), id)
-	return err
+	b, err := json.Marshal(report)
+	if err != nil {
+		return err
+	}
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	if err = setNodeDoctorTx(ctx, tx, id, b); err != nil {
+		return err
+	}
+	return tx.Commit()
 }
 
 // DoctorFails returns, per node, whether the last self-check had failures.

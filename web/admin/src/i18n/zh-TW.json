@@ -4877,5 +4877,25 @@
     "changed": "帳號或訂閱已變更，或套餐已無法承接該授權。請核對重新整理後的結果再操作。",
     "failed": "讀取或遷移舊授權失敗，請重試。",
     "retry": "重試"
+  },
+  "agentTransport": {
+    "policy": "通訊模式",
+    "hint": "自動依序嘗試 WebSocket → HTTP 長輪詢 → 定時拉取。均由 bosun 主動連線；切換不會重啟代理核心。",
+    "actual": "目前通道",
+    "unknown": "未知／已過期",
+    "observed": "最近驗證請求：{{at}}",
+    "upgrade": "需要升級至支援多通道的 bosun；舊版繼續使用原 HTTP 通訊。",
+    "loadError": "無法載入通訊設定。",
+    "modes": {
+      "auto": "自動",
+      "websocket": "WebSocket",
+      "http": "HTTP（長輪詢）",
+      "pull": "Pull（定時拉取）"
+    },
+    "reasons": {
+      "websocket_unavailable": "WebSocket 無法使用，已使用 HTTP；會定期重試優先通道。",
+      "http_unavailable": "HTTP 長輪詢失敗，暫時使用定時拉取。",
+      "proxy_transport": "保留既有代理／自訂傳輸設定，使用 HTTP 通道。"
+    }
   }
 }

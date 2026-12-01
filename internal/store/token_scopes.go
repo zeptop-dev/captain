@@ -71,7 +71,7 @@ func TokenAllowsRequest(policy, method, path, pattern string) bool {
 	if strings.HasPrefix(path, "/api/admin/settings/agent-endpoints") {
 		resource = "agent-https"
 	}
-	if resource == "nodes" && strings.HasSuffix(path, "/agent-connection") {
+	if resource == "nodes" && (strings.HasSuffix(path, "/agent-connection") || strings.HasSuffix(path, "/agent-transport")) {
 		resource = "agent-connections"
 	}
 	if path == "/api/admin/settings/agent-https" || path == "/api/admin/settings/agent-https/check" {

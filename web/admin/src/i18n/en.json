@@ -4877,5 +4877,25 @@
     "changed": "The account or subscription changed, or the plan no longer covers this scheme. Review the refreshed result before trying again.",
     "failed": "Unable to load or migrate the old authorization. Please retry.",
     "retry": "Retry"
+  },
+  "agentTransport": {
+    "policy": "Communication mode",
+    "hint": "Auto tries WebSocket → HTTP long polling → periodic Pull. All modes connect outbound from bosun; switching does not restart proxy cores.",
+    "actual": "Current channel",
+    "unknown": "Unknown / stale",
+    "observed": "Last authenticated request: {{at}}",
+    "upgrade": "Upgrade bosun for channel support. Older agents retain HTTP communication.",
+    "loadError": "Could not load communication settings.",
+    "modes": {
+      "auto": "Auto",
+      "websocket": "WebSocket",
+      "http": "HTTP (long polling)",
+      "pull": "Pull (periodic)"
+    },
+    "reasons": {
+      "websocket_unavailable": "WebSocket unavailable; using HTTP. Higher-priority channels are retried periodically.",
+      "http_unavailable": "HTTP long polling failed; temporarily using periodic Pull.",
+      "proxy_transport": "The configured proxy/custom transport is retained through HTTP."
+    }
   }
 }

@@ -4877,5 +4877,25 @@
     "changed": "アカウントや契約が変更されたか、権限が一致しません。最新の結果を確認してください。",
     "failed": "旧権限の取得または移行に失敗しました。再試行してください。",
     "retry": "再試行"
+  },
+  "agentTransport": {
+    "policy": "通信モード",
+    "hint": "自動では WebSocket → HTTP ロングポーリング → 定期取得の順に試行します。すべて bosun から接続し、切替時にコアを再起動しません。",
+    "actual": "現在のチャネル",
+    "unknown": "不明／期限切れ",
+    "observed": "最終認証リクエスト：{{at}}",
+    "upgrade": "複数チャネル対応の bosun へ更新してください。旧版は HTTP を継続します。",
+    "loadError": "通信設定を読み込めません。",
+    "modes": {
+      "auto": "自動",
+      "websocket": "WebSocket",
+      "http": "HTTP（ロングポーリング）",
+      "pull": "Pull（定期取得）"
+    },
+    "reasons": {
+      "websocket_unavailable": "WebSocket が利用できないため HTTP を使用中です。優先チャネルを定期的に再試行します。",
+      "http_unavailable": "HTTP ロングポーリングに失敗したため、一時的に定期取得を使用します。",
+      "proxy_transport": "設定済みのプロキシ／カスタム転送を HTTP で維持します。"
+    }
   }
 }

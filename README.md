@@ -429,3 +429,5 @@ cannot be assigned to plans or subscriptions. See
 NaiveProxy TLS has a quick preset and sing-box / naive+https subscription output
 in v1.71.0. Use a compatible client, trusted certificate, and bosun v0.101.0 or
 later for corrected user accounting. See [Naive subscriptions](docs/SUBSCRIPTIONS.md#naiveproxy-captain-v1710).
+
+Unreleased: [Agent communication modes and installation feedback](docs/AGENT_CHANNELS.md) describe automatic WebSocket / HTTP / Pull selection, immediate execution receipts and staged readiness checks.

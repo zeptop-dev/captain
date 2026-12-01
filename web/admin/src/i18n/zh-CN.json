@@ -4877,5 +4877,25 @@
     "changed": "账号或订阅已变化，或套餐已无法承接该授权。请核对刷新后的结果再操作。",
     "failed": "读取或迁移旧授权失败，请重试。",
     "retry": "重试"
+  },
+  "agentTransport": {
+    "policy": "通信模式",
+    "hint": "自动依次尝试 WebSocket → HTTP 长轮询 → 定时拉取。均由 bosun 主动连接；切换不会重启代理内核。",
+    "actual": "当前通道",
+    "unknown": "未知／已过期",
+    "observed": "最近认证请求：{{at}}",
+    "upgrade": "需要升级到支持多通道的 bosun；旧版继续使用原 HTTP 通信。",
+    "loadError": "无法加载通信设置。",
+    "modes": {
+      "auto": "自动",
+      "websocket": "WebSocket",
+      "http": "HTTP（长轮询）",
+      "pull": "Pull（定时拉取）"
+    },
+    "reasons": {
+      "websocket_unavailable": "WebSocket 不可用，已使用 HTTP；会定期重试优先通道。",
+      "http_unavailable": "HTTP 长轮询失败，暂时使用定时拉取。",
+      "proxy_transport": "保留已有代理／自定义传输配置，使用 HTTP 通道。"
+    }
   }
 }

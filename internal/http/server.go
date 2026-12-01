@@ -339,14 +339,14 @@ func (s *Server) AgentHandler() http.Handler {
 	routes := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/api/agent/health" && (r.Method == http.MethodGet || r.Method == http.MethodHead) {
 			w.Header().Set("Cache-Control", "no-store")
-			health := map[string]any{"ok": true, "service": "captain-agent"}
+			health := map[string]any{"ok": true, "service": "captain-agent", "time": time.Now().Unix()}
 			if proof := s.agentCheck.Proof(r.URL.Query().Get("challenge")); proof != "" {
 				health["proof"] = proof
 			}
 			writeJSON(w, http.StatusOK, health)
 			return
 		}
-		if r.URL.Path != "/api/agent/state" && !strings.HasPrefix(r.URL.Path, "/api/agent/downloads/") {
+		if r.URL.Path != "/api/agent/state" && r.URL.Path != "/api/agent/channel" && !strings.HasPrefix(r.URL.Path, "/api/agent/downloads/") {
 			s.store.Accounts.RLock()
 			defer s.store.Accounts.RUnlock()
 		}
@@ -431,7 +431,7 @@ func (s *Server) Handler() http.Handler {
 		agentCheckIO := r.Method == http.MethodPost && (r.URL.Path == "/api/admin/settings/agent-https/check" || (strings.HasPrefix(r.URL.Path, "/api/admin/settings/agent-endpoints/") && strings.HasSuffix(r.URL.Path, "/check")))
 		clientDownload := (r.Method == http.MethodGet || r.Method == http.MethodHead) && strings.HasPrefix(r.URL.Path, "/downloads/clients/")
 		dnsSyncIO := (r.Method == http.MethodGet || r.Method == http.MethodHead || r.Method == http.MethodPost) && strings.HasPrefix(r.URL.Path, "/api/admin/nodes/") && strings.HasSuffix(r.URL.Path, "/dns-sync")
-		if r.URL.Path != "/api/agent/state" && r.URL.Path != probeaccess.MainPath && !s.probe.Dedicated(r) && !presetSync && !catalogIO && !clientDownload && !dnsSyncIO && !agentCheckIO && !domainSuggestionIO && !strings.HasPrefix(r.URL.Path, "/api/agent/downloads/") {
+		if r.URL.Path != "/api/agent/state" && r.URL.Path != "/api/agent/channel" && r.URL.Path != probeaccess.MainPath && !s.probe.Dedicated(r) && !presetSync && !catalogIO && !clientDownload && !dnsSyncIO && !agentCheckIO && !domainSuggestionIO && !strings.HasPrefix(r.URL.Path, "/api/agent/downloads/") {
 			accounts := &s.state.Store.Accounts
 			renumber := r.Method == http.MethodPut && strings.HasSuffix(r.URL.Path, "/id") && (strings.HasPrefix(r.URL.Path, "/api/admin/users/") || strings.HasPrefix(r.URL.Path, "/api/admin/admins/"))
 			reset := r.Method == http.MethodPost && r.URL.Path == "/api/admin/system/reset"

@@ -8,6 +8,7 @@ import { type AgentConnection } from '../lib/agent-connections'
 import { nodeEditValues } from '../lib/node-edit'
 import { toast } from '../lib/notify'
 import { AgentMigrationHistoryButton } from './AgentMigrationProgress'
+import { AgentTransportFields } from './AgentTransportFields'
 import { AgentMigrationDialog } from './AgentMigrationDialog'
 export function NodeAgentSettingsCard({ node }: { node: Node }) {
  const { t } = useTranslation(); const isAdmin=useAuth().me?.role === 'admin'; const qc = useQueryClient(); const [migrating, setMigrating] = useState(false); const [downloads, setDownloads] = useState(false)
@@ -22,6 +23,7 @@ export function NodeAgentSettingsCard({ node }: { node: Node }) {
   {q.data?.error && <Alert color="yellow">{t(`agentEntries.migrationErrors.${q.data.error}`, {defaultValue:q.data.error})}</Alert>}
   {q.isError && <Alert color="yellow">{t('agentEntries.loadError')} <Button variant="subtle" onClick={() => q.refetch()}>{t('workspace.retry')}</Button></Alert>}
   <Text size="sm">{t('agentConnection.source')}: {t(node.download_source === 'captain' ? 'agentConnection.captain' : 'agentConnection.github')}</Text><Text size="xs" c="dimmed">{t('agentEntries.downloadHint')}</Text>
+  <AgentTransportFields key={`transport-${node.id}`} nodeID={node.id} editable={isAdmin} />
  </Stack></Card>
  <AgentMigrationDialog ids={[node.id]} opened={migrating} close={() => setMigrating(false)} />
  <Modal opened={downloads} onClose={() => { if (!save.isPending) setDownloads(false) }} title={t('agentConnection.source')}><Stack><Text size="sm">{t('agentEntries.downloadHint')}</Text><Select value={source} allowDeselect={false} onChange={v => setSource(v === 'captain' ? 'captain' : 'github')} data={[{ value: 'github', label: t('agentConnection.github') }, { value: 'captain', label: t('agentConnection.captain') }]} /><Button loading={save.isPending} onClick={() => save.mutate()}>{t('common.save')}</Button></Stack></Modal>

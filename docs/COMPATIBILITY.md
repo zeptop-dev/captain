@@ -1459,3 +1459,7 @@ rollback floor is v1.72.0: older panels cannot preserve these relationships.
 Agent fields remain additive. Actual selected-core capabilities gate delivery;
 old agents retain legacy Xray protocols and cannot receive unsupported entries.
 See [reverse WireGuard](REVERSE_WIREGUARD.md) for the protocol and core boundaries.
+
+## Agent channels (unreleased)
+
+Migration127 adds per-node policies and token-bound observations. Channel version1 is negotiated on current authenticated requests; legacy agents/panels retain HTTP. Existing accounting, authorization, migration proofs and revision identities are unchanged. New agents support WebSocket/HTTP/Pull and independent execution feedback. See [Agent channels](AGENT_CHANNELS.md).

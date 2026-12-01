@@ -1,6 +1,6 @@
 import { Accordion, Alert, Badge, Button, Card, Code, Group, Loader, Stack, Table, Text, Title } from '@mantine/core'
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { api } from '../lib/api'
@@ -29,6 +29,7 @@ const short = (value: string) => value.replace(/^cfg1-/, '').slice(0, 12)
 
 export function NodeConfigurationCard({ nodeID }: { nodeID: number }) {
   const { t } = useTranslation()
+  const pendingWindow = useRef({ revision: '', started: 0 })
   const [now, setNow] = useState(() => ({ monotonic: performance.now(), wall: Date.now() }))
   useEffect(() => {
     const tick = () => setNow({ monotonic: performance.now(), wall: Date.now() })
@@ -48,7 +49,12 @@ export function NodeConfigurationCard({ nodeID }: { nodeID: number }) {
     // Some platforms pause performance.now() during system sleep. The wall
     // deadline expires that case; the monotonic deadline handles clock rollback.
     return { ...value, freshnessDeadline: started + remaining, wallDeadline: wallStarted + remaining }
-  }, refetchInterval: 15_000 })
+  }, refetchInterval: query => {
+    const value = query.state.data
+    if (value?.status !== 'pending') { pendingWindow.current = { revision: '', started: 0 }; return 15_000 }
+    if (pendingWindow.current.revision !== value.state_revision) pendingWindow.current = { revision: value.state_revision, started: performance.now() }
+    return performance.now() - pendingWindow.current.started < 60_000 ? 2000 : 15_000
+  } })
   const d = q.data
   // Never show cached success after a refresh fails: freshness is evidence,
   // not a permanent property of a previously confirmed delivery.

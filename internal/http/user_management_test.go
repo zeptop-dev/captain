@@ -112,6 +112,10 @@ func TestUserBulkOwnerExpiryRolesAndMetadata(t *testing.T) {
 	if _, err = r.st.ExecuteUserBulk(ctx, 1, job.ID, time.Now().Add(time.Hour)); err != store.ErrBulkRequest {
 		t.Fatal("expired preview", err)
 	}
+	// Expiry and ownership are independent assertions. Start the ownership
+	// phase with its own preview after the password hashing/login work above,
+	// rather than making its success depend on that earlier preview's lifetime.
+	job = bulkPreview(t, r, store.UserBulkRequest{IDs: []int64{id}, Action: "ban"})
 	// Staff renumbering must migrate ownership, without exposing customer metadata.
 	if code, b, _ := r.c.do("PUT", "/api/admin/admins/1/id", map[string]int64{"id": 31}, nil); code != 200 {
 		t.Fatal(code, string(b))

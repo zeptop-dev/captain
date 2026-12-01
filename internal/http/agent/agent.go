@@ -14,6 +14,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/zeptop-dev/captain/internal/notify"
@@ -57,17 +58,23 @@ type Deps struct {
 	Dyn *service.DynLimit
 }
 
-type handlers struct{ Deps }
+type handlers struct {
+	Deps
+	channels sync.Map
+}
 
 // Register mounts the agent routes.
 func Register(mux *http.ServeMux, d Deps) {
-	h := &handlers{d}
+	h := &handlers{Deps: d}
 	mux.HandleFunc("GET /api/agent/connection-proof", h.connectionProof)
 	mux.HandleFunc("POST /api/agent/connection-probe-result", h.requireNode(h.connectionProbeResult))
 	mux.HandleFunc("POST /api/agent/connection-result", h.requireNode(h.connectionResult))
 	mux.HandleFunc("POST /api/agent/pair", h.pair)
 	mux.HandleFunc("GET /api/agent/install.sh", h.installScript)
 	mux.HandleFunc("GET /api/agent/downloads/{rest...}", h.downloads)
+	mux.HandleFunc("GET /api/agent/channel-policy", h.requireNode(h.channelPolicy))
+	mux.HandleFunc("GET /api/agent/channel", h.requireNode(h.channel))
+	mux.HandleFunc("POST /api/agent/feedback", h.requireNode(h.feedback))
 	mux.HandleFunc("GET /api/agent/state", h.requireNode(h.state))
 	mux.HandleFunc("POST /api/agent/report", h.requireNode(h.report))
 	mux.HandleFunc("POST /api/agent/removal", h.requireNode(h.nodeRemoval))
@@ -97,6 +104,26 @@ func (h *handlers) requireNode(next http.HandlerFunc) http.HandlerFunc {
 		if err != nil {
 			fail(w, http.StatusInternalServerError, "internal error")
 			return
+		}
+		if r.Header.Get(agentproto.ChannelVersionHeader) == agentproto.ChannelVersion && r.URL.Path != "/api/agent/channel" {
+			policy, policyErr := h.Store.AgentChannel(r.Context(), n.ID)
+			if policyErr != nil {
+				fail(w, 500, "internal error")
+				return
+			}
+			w.Header().Set(agentproto.ChannelVersionHeader, agentproto.ChannelVersion)
+			w.Header().Set(agentproto.ChannelModeHeader, policy.Mode)
+			w.Header().Set(agentproto.ChannelRevisionHeader, strconv.FormatUint(policy.Revision, 10))
+			active := "http"
+			if r.Context().Value(channelContextKey{}) == true {
+				active = "websocket"
+			} else if r.Header.Get(agentproto.ChannelActiveHeader) == "pull" {
+				active = "pull"
+			}
+			if err := h.Store.ObserveAgentChannel(r.Context(), n.ID, auth.SHA256Hex(tok), active, r.Header.Get(agentproto.ChannelReasonHeader)); err != nil {
+				fail(w, 500, "internal error")
+				return
+			}
 		}
 		next(w, r.WithContext(context.WithValue(r.Context(), ctxKey{}, n)))
 	}

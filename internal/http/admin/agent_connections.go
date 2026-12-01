@@ -27,6 +27,8 @@ func registerAgentConnections(m *http.ServeMux, h *handlers) {
 	m.HandleFunc("GET /api/admin/agent-connections", h.requireAdmin(h.agentConnections))
 	m.HandleFunc("POST /api/admin/agent-connections/preview", h.requireAdmin(h.previewAgentConnections))
 	m.HandleFunc("POST /api/admin/agent-connections/migrate", h.requireAdmin(h.migrateAgentConnections))
+	m.HandleFunc("GET /api/admin/nodes/{id}/agent-transport", h.requireAdmin(h.nodeAgentTransport))
+	m.HandleFunc("PUT /api/admin/nodes/{id}/agent-transport", h.requireAdmin(h.saveNodeAgentTransport))
 	m.HandleFunc("GET /api/admin/nodes/{id}/agent-connection", h.requireAdmin(h.nodeAgentConnection))
 }
 func (h *handlers) connectionError(w http.ResponseWriter, err error) {
@@ -262,4 +264,41 @@ func (h *handlers) agentConnectionDetection(w http.ResponseWriter, r *http.Reque
 		return
 	}
 	ok(w, v)
+}
+
+func (h *handlers) nodeAgentTransport(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
+	if err != nil {
+		fail(w, 400, "invalid node")
+		return
+	}
+	value, err := h.Store.AgentChannel(r.Context(), id)
+	if err != nil {
+		h.connectionError(w, err)
+		return
+	}
+	ok(w, value)
+}
+func (h *handlers) saveNodeAgentTransport(w http.ResponseWriter, r *http.Request) {
+	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
+	if err != nil {
+		fail(w, 400, "invalid node")
+		return
+	}
+	if _, err = h.Store.NodeByID(r.Context(), id); err != nil {
+		h.connectionError(w, err)
+		return
+	}
+	var in struct {
+		Mode string `json:"mode"`
+	}
+	if json.NewDecoder(r.Body).Decode(&in) != nil {
+		fail(w, 400, "invalid mode")
+		return
+	}
+	if err = h.Store.SetAgentChannel(r.Context(), id, in.Mode); err != nil {
+		h.connectionError(w, err)
+		return
+	}
+	ok(w, map[string]bool{"ok": true})
 }
