@@ -397,3 +397,7 @@ Captain v1.62.0 以[套餐权限](docs/PLAN_ACCESS.md)作为入口，新套餐�
 NaiveProxy TLS 已提供快速模板及 sing-box / naive+https 订阅输出（v1.71.0）。需兼容客户端、可信证书，以及 bosun v0.101.0 或更新版本修正后的用户计量。[配置说明](docs/SUBSCRIPTIONS.md#naiveproxy-captain-v1710)。
 
 Captain v1.72.0 / bosun v0.102.0：[Agent 通信模式与安装反馈](docs/AGENT_CHANNELS.md)包括自动 WebSocket／HTTP 长轮询／Pull 选择、及时执行回执和分阶段安装验证。
+
+Captain v1.72.1 / bosun v0.102.1 更新备份与数据库、监控、前端和构建依赖。
+1.x 继续兼容已有 SSH 密钥格式，旧 DSA 密钥的破坏性迁移留到 2.0。
+参见[兼容约束](docs/COMPATIBILITY.md#ssh-key-parsing-dependency-boundary)。

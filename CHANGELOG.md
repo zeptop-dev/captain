@@ -1,5 +1,7 @@
 # Changelog
 
+- **v1.72.1** (2026-12-05) — Apply reviewed backup encryption, migration, SQLite, frontend and pinned GitHub Actions dependency updates; use formal bosun v0.102.1. Preserve existing backup formats, authentication, authorization and accounting behavior. Keep legacy DSA SSH key compatibility throughout 1.x and defer its breaking migration to 2.0. No schema migration or rollback-floor change.
+
 - **v1.72.0** (2026-12-01) — Agent channels and installation feedback: Add negotiated automatic WebSocket / HTTP long-poll / periodic Pull channels with bounded fallback, reconnection, transport observations and unchanged durable accounting. Send fresh application/Doctor feedback promptly; improve staged installation and distinguish process readiness from authenticated reporting. Existing HTTP agents remain compatible.
 
   - Separate reverse WireGuard transport from optional client inbounds. Preserve legacy VLESS/REALITY defaults while offering explicitly selected protocols and kernels. Add independent connections, shared inbound bindings, detach-disable behavior, same-ACL enforcement, referenced-exit accounting and complete-path landings. Migration126 preserves identities and the transport-slot high-water mark; raise the rollback floor to v1.72.0. Require fresh selected-adapter capability and modern Xray device accounting for user WireGuard. Native mita/hysteria/snell-server remain unavailable for this transport; supported alternatives are explicit.

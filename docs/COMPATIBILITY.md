@@ -1439,8 +1439,10 @@ unchanged. No schema or bosun change is required. See [legacy account grants](PL
 
 ## SSH key parsing dependency boundary
 
-Keep golang.org/x/crypto at v0.58.0 until legacy DSA key handling has an explicit
-migration decision. v0.59.0 removes DSA parsing: previously accepted custom SSH
+The removal of legacy DSA key support is deferred to the coordinated 2.0
+compatibility break. Captain v1.72.1 / bosun v0.102.1 keep the existing accepted
+SSH key formats. Keep golang.org/x/crypto at v0.58.0 throughout 1.x until that
+migration is available. v0.59.0 removes DSA parsing: previously accepted custom SSH
 inbound keys and remote host/client keys can then fail validation, including when
 editing otherwise unrelated settings. New generated SSH identities remain Ed25519.
 A dependency-only update must not silently change the 1.x accepted-key contract.

@@ -431,3 +431,7 @@ in v1.71.0. Use a compatible client, trusted certificate, and bosun v0.101.0 or
 later for corrected user accounting. See [Naive subscriptions](docs/SUBSCRIPTIONS.md#naiveproxy-captain-v1710).
 
 Captain v1.72.0 / bosun v0.102.0: [Agent communication modes and installation feedback](docs/AGENT_CHANNELS.md) describe automatic WebSocket / HTTP / Pull selection, immediate execution receipts and staged readiness checks.
+
+Captain v1.72.1 / bosun v0.102.1 refresh backup/database, monitoring, frontend and
+build dependencies. Existing SSH key formats remain supported in 1.x; the legacy
+DSA migration is deferred to 2.0. See [compatibility](docs/COMPATIBILITY.md#ssh-key-parsing-dependency-boundary).
