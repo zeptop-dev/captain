@@ -1446,6 +1446,10 @@ editing otherwise unrelated settings. New generated SSH identities remain Ed2551
 A dependency-only update must not silently change the 1.x accepted-key contract.
 This preserves existing configurations; it is not a recommendation to create DSA keys.
 
+The x/net v0.63.0 module requires x/crypto v0.59.0, so keep x/net at
+v0.62.0 under the same compatibility constraint. Pinning only the direct
+x/crypto requirement does not prevent Go module selection from upgrading it.
+
 ## Optional inbound protocols and shared reverse WG (development)
 
 Migration 126 separates transport ownership from optional inbound bindings.

@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with: { version: 9 }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: { node-version: 24, cache: pnpm, cache-dependency-path: "web/*/pnpm-lock.yaml" }
       - name: Check release CI helpers
         run: python3 -m unittest discover -s scripts/ci -p 'test_*.py'
@@ -48,7 +48,7 @@ jobs:
       - run: cd web/portal && pnpm install --frozen-lockfile && pnpm exec oxlint src && pnpm build
       - run: cd web/site && pnpm install --frozen-lockfile && pnpm test && pnpm exec oxlint src && pnpm build
       - run: cd web/probe && pnpm install --frozen-lockfile && pnpm build
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           # Keep release test results separate from CI's coverage-instrumented cache.
@@ -92,7 +92,7 @@ jobs:
           cd bin && sha256sum captain-linux-* > SHA256SUMS && sha256sum -c SHA256SUMS && cat SHA256SUMS
       - name: Smoke test release binary
         run: python3 scripts/ci/smoke.py bin/captain-linux-amd64 "${GITHUB_REF_NAME}"
-      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         if: github.event_name == 'push'
         with:
           name: captain ${{ github.ref_name }}
