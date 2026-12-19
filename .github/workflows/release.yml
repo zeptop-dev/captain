@@ -92,7 +92,7 @@ jobs:
           cd bin && sha256sum captain-linux-* > SHA256SUMS && sha256sum -c SHA256SUMS && cat SHA256SUMS
       - name: Smoke test release binary
         run: python3 scripts/ci/smoke.py bin/captain-linux-amd64 "${GITHUB_REF_NAME}"
-      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         if: github.event_name == 'push'
         with:
           name: captain ${{ github.ref_name }}
